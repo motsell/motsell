@@ -17,6 +17,7 @@ Self-managed Linux VPS in Germany and Finland. We publish small deployment examp
 | Choosing storage for self-hosted Nextcloud | [Estimate disk space and compare actual monthly VPS plans](https://motsell.com/en/vps-nextcloud?utm_source=github&utm_medium=profile&utm_campaign=nextcloud_storage_20261125&utm_content=storage_calculator#storage-calculator) |
 | Choosing a disk before restoring a backup | [Measured SQL archive size vs restored database pages](notes/restore-disk-sizing.md) |
 | Moving a Next.js app from Vercel | [Plan a VPS migration: server rendering, environment variables, Blob/Cron and rollback](https://motsell.com/en/guides/vps-for-websites?utm_source=github&utm_medium=profile&utm_campaign=vercel_migration_20261120&utm_content=nextjs_checklist) |
+| Leaving Val Town | [Test SQLite schema and application state before moving](notes/val-town-sqlite-vps.md) |
 
 The examples are independent projects, not official integrations or managed hosting. Check each project's verification scope before deploying.
 
