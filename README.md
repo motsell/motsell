@@ -2,6 +2,8 @@
 
 Self-managed Linux VPS in Germany and Finland. We publish small deployment examples, cost calculations and recovery checks you can reproduce.
 
+Для разработчиков из России: [тарифы VPS в Германии и Финляндии с оплатой по СБП](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=ru_catalog).
+
 | What you're working on | Start here |
 | --- | --- |
 | GitHub Codespaces or a persistent development machine | [Compare compute, storage and monthly VPS cost](https://motsell.com/en/vps-development?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=codespaces_calculator#calculator) · [Measured Next.js build and runtime lab](https://github.com/motsell/motsell/blob/main/notes/dev-sizing-lab.md) · [SSH disconnect and tmux continuity test](notes/remote-session-continuity.md) |
