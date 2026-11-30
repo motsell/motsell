@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MOTSELL Engineering: English technical notes</title>
+    <link>https://github.com/motsell/motsell</link>
+    <description>English-language reports from isolated application deployment and recovery experiments. MOTSELL operates a self-managed VPS service. AI assisted with our lab automation and writing.</description>
+    <language>en</language>
+    <atom:link href="https://raw.githubusercontent.com/motsell/motsell/main/engineering-feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Moving from Fly.io Postgres to a VPS: rehearse the restore before switching versions</title>
+      <link>https://github.com/motsell/motsell/blob/main/notes/fly-postgres-to-vps.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/motsell/blob/main/notes/fly-postgres-to-vps.md</guid>
+      <pubDate>Sun, 29 Nov 2026 16:59:00 GMT</pubDate>
+      <description>A separate PostgreSQL 17 restore drill recovered three synthetic rows and preserved their digest after a restart. We explain which version, role, extension and storage checks a Fly.io migration would also need. We did not test a Fly.io transfer or PostgreSQL 18.</description>
+    </item>
+    <item>
+      <title>Leaving Val Town: test the SQLite schema before moving to a VPS</title>
+      <link>https://github.com/motsell/motsell/blob/main/notes/val-town-sqlite-vps.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/motsell/blob/main/notes/val-town-sqlite-vps.md</guid>
+      <pubDate>Sun, 29 Nov 2026 14:10:33 GMT</pubDate>
+      <description>In a synthetic SQLite test, two restored copies had identical table rows and passed integrity checks. The copy without a required view could not run the application's report. This is an independent test, not a test of the Val Town exporter.</description>
+    </item>
+    <item>
+      <title>n8n 2.49.8 to 3.4.1 prerelease: major-upgrade rehearsal</title>
+      <link>https://github.com/motsell/n8n-compose-starter/blob/main/evidence/major-upgrade-rehearsal-20261128.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/n8n-compose-starter/blob/main/evidence/major-upgrade-rehearsal-20261128.md</guid>
+      <pubDate>Sat, 28 Nov 2026 21:03:04 GMT</pubDate>
+      <description>We seeded legacy filesystem binary data, checked old and new files after upgrading and restarting n8n, then restored the pre-upgrade database and application volume independently. The five phases passed on a synthetic installation; 3.4.1 was a prerelease.</description>
+    </item>
+    <item>
+      <title>A Django deployment check that survives a restart</title>
+      <link>https://github.com/motsell/motsell/blob/main/notes/django-deployment-restore.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/motsell/blob/main/notes/django-deployment-restore.md</guid>
+      <pubDate>Sat, 28 Nov 2026 13:44:12 GMT</pubDate>
+      <description>A synthetic Django record survived separate Gunicorn and PostgreSQL restarts. We restored an archive into a different database and compared the source and recovered rows. The test used a tiny isolated app, not production traffic.</description>
+    </item>
+    <item>
+      <title>What an open tab sees after a Next.js release switch</title>
+      <link>https://github.com/motsell/motsell/blob/main/notes/nextjs-release-skew.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/motsell/blob/main/notes/nextjs-release-skew.md</guid>
+      <pubDate>Sun, 22 Nov 2026 13:04:13 GMT</pubDate>
+      <description>In Chromium, a navigation after a Next.js release switch reached the new document, but the old JavaScript URL returned 404. Routing that asset request to the previous build returned the original bytes. We checked the route and asset independently.</description>
+    </item>
+    <item>
+      <title>How much disk does a compressed SQL backup need to restore?</title>
+      <link>https://github.com/motsell/motsell/blob/main/notes/restore-disk-sizing.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/motsell/blob/main/notes/restore-disk-sizing.md</guid>
+      <pubDate>Sat, 21 Nov 2026 08:19:10 GMT</pubDate>
+      <description>Two gzip-compressed synthetic SQLite dumps differed in size by about 144 times. Both restored databases had 1,091 pages of 4,096 bytes each. The result explains why archive size alone cannot predict restore space; this was an in-memory experiment.</description>
+    </item>
+    <item>
+      <title>Moving a Compose project can change its database volume name</title>
+      <link>https://github.com/motsell/motsell/blob/main/notes/compose-project-name.md</link>
+      <guid isPermaLink="true">https://github.com/motsell/motsell/blob/main/notes/compose-project-name.md</guid>
+      <pubDate>Fri, 20 Nov 2026 14:26:42 GMT</pubDate>
+      <description>Normalizing the same Compose project in different directories produced different physical volume and network names. The same explicit project name eliminated those differences, while local paths still differed. The configuration check did not start containers or copy data.</description>
+    </item>
+  </channel>
+</rss>
