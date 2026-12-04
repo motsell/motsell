@@ -46,6 +46,6 @@ Defina o que você espera conseguir verificar no deploy e em um teste de recuper
 
 Se um teste de homologação precisa reiniciar a máquina ou ocupar recursos que a produção não pode perder, é hora de separar as VMs.
 
-Nosso [guia de Docker e PostgreSQL em VPS](https://motsell.com/en/vps-docker) reúne referências para implantação. A página está em inglês, o README do kit disponível nela está em russo e há uma oferta comercial da MOTSELL. Nenhuma contratação é necessária para usar o laboratório.
+A MOTSELL oferece servidores Linux autogerenciados na Alemanha e na Finlândia. Na [página de VPS para Docker e PostgreSQL](https://motsell.com/en/vps-docker?utm_source=github&utm_medium=referral&utm_campaign=brazil_docker_20261128&utm_content=docker_plans#order), você encontra os planos e um guia de implantação em inglês. O kit inclui o `README.en.md`.
 
-*Nota de autoria: a MOTSELL Engineering mantém um serviço de VPS e publicou o laboratório citado. Este texto foi preparado com auxílio de IA, com os fatos do experimento conferidos na revisão pública indicada.*
+Se você vai comprar do Brasil, consulte a [página em português sobre a opção Pix](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=referral&utm_campaign=brazil_docker_20261128&utm_content=pix). O Digiseller lista o Pix para este produto; confirme a disponibilidade e o valor total antes de pagar. Você não precisa contratar uma VPS da MOTSELL para usar o laboratório.

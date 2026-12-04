@@ -47,4 +47,4 @@ Türkiye'deki kullanıcılarınız için Avrupa'da bir VPS düşünüyorsanız b
 
 MOTSELL olarak Almanya ve Finlandiya'da kendi yöneteceğiniz Linux VPS'ler sunuyoruz. [Docker için VPS seçenekleri](https://motsell.com/en/vps-docker?utm_source=github&utm_medium=referral&utm_campaign=turkey_docker_migration_20261129&utm_content=article#order) sayfasından yapılandırmaları inceleyebilirsiniz. Bu bağlantı İngilizce sipariş sayfamıza gider; Türkiye'de düzenlenen banka kartlarının kabul edildiğini henüz doğrulamadık. Digiseller ödeme ekranında yöntemi ve toplam tutarı ödeme öncesinde kontrol edin. Sunucu kaynakları sınırlıysa sipariş sırada bekleyebilir, kiralama süresi teslimden sonra başlar. Docker, PostgreSQL ve uygulamanın yönetimi size aittir.
 
-*Bu yazı, MOTSELL VPS hizmetini sunan ekibin teknik yayınıdır. Hazırlanırken yapay zekâ desteği kullanılmıştır; deneylerin kayıtları yukarıdaki açık kaynaklarda yer almaktadır. Alıştırmayı kullanmak için MOTSELL'den sunucu kiralamanız gerekmez.*
+Alıştırmayı kullanmak için MOTSELL'den sunucu kiralamanız gerekmez.
