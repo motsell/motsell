@@ -1,41 +1,44 @@
-# Чеклист переноса n8n, Docker Compose, PostgreSQL и Telegram-бота на VPS
+# Как перенести n8n, PostgreSQL или Telegram-бота на VPS и проверить данные
 
-При переезде на новый Linux-сервер сбои чаще всего связаны со сменой имён томов Compose, потерей ключа шифрования или нехваткой места на диске во время распаковки дампа. Ниже собраны четыре короткие проверки перед переносом и актуальные условия по VPS MOTSELL в Германии и Финляндии.
+До заказа VPS проверьте, сколько места займёт восстановление. До переключения пользователей убедитесь, что приложение видит нужную базу и последние записи.
 
-## 1. Проверьте имена томов Docker Compose до запуска контейнеров
+## 1. Как проверить тома Docker Compose
 
-Если перенести `compose.yaml` в каталог с другим названием и не задать `name:` или `--project-name`, Compose изменит префикс тома (например, с `original-workspace_pgdata` на `new-workspace_pgdata`), и PostgreSQL стартует с пустой базой. На одном и том же хосте Docker обратная ошибка тоже опасна: `name:` или `external: true` убирают префикс проекта, и тестовый стенд может подключиться к рабочему тому.
+Если имя проекта зависит от имени каталога, после переезда Compose может создать пустой том для PostgreSQL. Сравните имена проектов и фактические имена томов на обоих серверах. Проверьте параметр `--project-name`, переменную `COMPOSE_PROJECT_NAME` и поле `name` в файле Compose.
 
-Выгрузите нормализованный JSON конфигурации локально (не публикуйте его в репозитории и логах CI, так как `docker compose config` подставляет переменные окружения) и сравните исходный и новый проекты через [браузерный чеклист Compose (RU)](https://motsell.com/tools/motsell-compose-check.html?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check) или CLI `@motsell/compose-check`:
+На одном сервере два проекта могут ссылаться на один и тот же том по явно заданному имени. Перед пробным восстановлением убедитесь, что тестовый проект пишет в отдельный том. Сохраните исходные данные до проверки результата.
 
-```sh
-docker compose config --format json > source.json
-npx @motsell/compose-check@0.2.1 --file ./source.json --compare ./destination.json
-```
+[Сравните конфигурации Compose в браузере](https://motsell.com/tools/motsell-compose-check.html?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check) на копиях без секретов. В выводе `docker compose config` могут быть пароли и ключи. Не отправляйте его в чат и не сохраняйте в Git.
 
-Одинаковые имена томов не переносят данные: потренироваться на одноразовой Linux-VM с изолированным восстановлением дампа можно в [практикуме по PostgreSQL](https://github.com/motsell/compose-migration-lab/blob/main/README.ru.md).
+Совпадение имён ничего не говорит о содержимом тома. В [практикуме по PostgreSQL](https://github.com/motsell/compose-migration-lab/blob/main/README.ru.md) можно потренироваться восстанавливать базу на отдельной виртуальной машине.
 
-## 2. Сохраните ключ `N8N_ENCRYPTION_KEY`, базу и том `n8n_data`
+## 2. Что сохранить для n8n с PostgreSQL
 
-Экспорт сценариев в JSON не переносит учётную запись владельца и зашифрованные подключения. Для переноса n8n 3.4.2 подготовьте вместе:
+- Сохраните исходный ключ шифрования. Если вы задали `N8N_ENCRYPTION_KEY`, при переносе используйте то же значение. Если n8n создал ключ автоматически, он хранится в каталоге `.n8n`. Храните резервную копию ключа отдельно от дампа базы. Ограничьте доступ и к ключу, и к тому с данными n8n.
+- Сделайте резервную копию PostgreSQL и сохраните данные приложения. В [комплекте MOTSELL для n8n](https://github.com/motsell/n8n-compose-starter/blob/main/README.ru.md) каталог `/home/node/.n8n` хранится в томе `n8n_data`. Проверьте также, где лежат файлы сценариев и данные Caddy, если вы его используете.
+- Сначала восстановите ту же версию n8n в изолированной среде. До первого запуска заблокируйте исходящие запросы тестовой среды и исключите повторную обработку рабочих задач. Проверьте вход и наличие нужных сценариев. Для пробного запуска используйте тестовые подключения.
 
-1. Закрытый `.env` с исходным `N8N_ENCRYPTION_KEY`.
-2. Логический дамп PostgreSQL (`pg_dump -Fc`), совместимый по старшей версии (в [русской инструкции к стартеру n8n](https://github.com/motsell/n8n-compose-starter/blob/main/README.ru.md) используется `postgres:17-alpine`).
-3. Том приложения `n8n_data` (`/home/node/.n8n`) и тома сертификатов Caddy.
+Экспорт сценариев в JSON не заменяет резервную копию базы и ключа. [Как подготовить VPS для n8n](https://motsell.com/ru/guides/vps-dlya-n8n?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check).
 
-При переносе на новые тома не допускайте автоматического копирования файлов из образа в пустой том до распаковки архива и не очищайте рабочие данные. Если обновляете n8n с 2.x на 3.4.2, учтите, что схема базы меняется: откат на 2.x требует восстановления старого бэкапа на отдельные тома. Подробнее смотрите в [руководстве по VPS для n8n](https://motsell.com/ru/guides/vps-dlya-n8n?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check).
+## 3. Сколько места нужно на время переноса
 
-## 3. Посчитайте диск с запасом под перенос
+Сложите размеры ОС и образов, архива, файлов приложения, восстановленной базы с индексами и временных файлов. Оставьте запас под журналы и рост данных.
 
-Во время переезда на одном диске одновременно лежат ОС, образы Docker, сжатый дамп, восстановленная база с индексами и временные файлы распаковки и WAL. Проверьте суммарный объём заранее через [калькулятор диска для миграции Docker](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#migration-disk-fit) и оцените расходы на [калькуляторе VPS для n8n](https://motsell.com/ru/n8n-vps?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#calculator).
+Например, при пике в 38 ГиБ диск на 40 ГБ уже мал. До форматирования в нём около 37,25 ГиБ. Из трёх тарифов ниже для такого переноса подойдут по объёму диска варианты на 80 и 160 ГБ.
 
-## 4. Если переносите Telegram-бота на Python с SQLite
+[Рассчитать место для восстановления](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#migration-disk-fit) · [Сравнить расходы на n8n в облаке и на VPS](https://motsell.com/ru/n8n-vps?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#calculator)
 
-Копирование только основного файла SQLite при работающем боте может потерять свежие записи из WAL: для согласованной копии используйте онлайн-бэкап SQLite (`.backup`) и сверяйте отклик до остановки старого процесса. Если у вас один рабочий Python-бот на Linux в режиме long polling с локальной SQLite или без базы данных, можно [проверить условия пилотного переноса](https://motsell.com/ru/perenos-telegram-bota?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#request) до оплаты (оплачивается обычная аренда VPS; токены, пароли и дампы в форму не прикладывайте).
+## 4. Как переключить Telegram-бота с SQLite
 
-## Тарифы VPS Linux KVM в Германии и Финляндии
+Если бот работает через long polling, следите, чтобы два экземпляра не забирали сообщения с одним токеном. Для пробного переноса сделайте согласованный снимок базы через `.backup` в SQLite. При копировании одного файла базы можно пропустить записи из журнала WAL.
 
-MOTSELL предлагает отдельные Linux-серверы KVM на локальных NVMe SSD в Германии (Нюрнберг, Фалькенштайн) и Финляндии (Хельсинки). После запуска вы получаете IPv4 (и IPv6, если выдан дата-центром) и root-доступ по SSH. vCPU и резервируемый канал 10 Gbit/s делятся между серверами на узле без гарантированной полосы на один VPS.
+Перед переключением остановите старого бота и другие процессы записи. Сделайте свежий снимок, восстановите его на VPS и сверьте последние записи. Затем запустите нового бота и отправьте ему тестовое сообщение.
+
+Если у вас один Python-бот, который уже работает на Linux с long polling и использует SQLite или обходится без базы, можно [согласовать перенос до оплаты VPS](https://motsell.com/ru/perenos-telegram-bota?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#request). В пилот принимаем до трёх проектов. Если проект подходит и есть место, разовый перенос входит в стоимость аренды. Опишите проект в форме заявки. Не присылайте токены, пароли или файлы базы.
+
+## Как выбрать Linux VPS в Германии или Финляндии
+
+Для небольшого бота или пробного запуска n8n начните оценку с 4 ГБ памяти. Для n8n измерьте пиковое потребление памяти при одновременном запуске нескольких сценариев. Учтите нагрузку от PostgreSQL и оставьте запас для ОС.
 
 | Тариф | Ресурсы | 1 мес | 3 мес | 6 мес | 12 мес |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -43,14 +46,14 @@ MOTSELL предлагает отдельные Linux-серверы KVM на л
 | VPS 4 CPU / 8 GB RAM / 80 GB SSD | 4 CPU, 8 GB RAM, 80 GB SSD | $16.90 | $50.70 | $101.40 | $202.80 |
 | VPS 8 CPU / 16 GB RAM / 160 GB SSD | 8 CPU, 16 GB RAM, 160 GB SSD | $32.90 | $98.70 | $197.40 | $394.80 |
 
-На всех тарифах доступны только CPU, без GPU. Для небольшого бота или n8n достаточно 4 GB RAM; при параллельных сборках или тяжёлых запросах сравните конфигурации 8 GB и 16 GB.
+[Проверить соединение с Хельсинки до заказа](https://motsell.com/ru/vps-finland?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#route-check) · [Сравнить тарифы VPS/VDS](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order)
 
-[Заказать VPS для n8n](https://motsell.com/ru/n8n-vps?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order) · [VPS в Финляндии (Хельсинки)](https://motsell.com/ru/vps-finland?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order) · [VPS для Docker и PostgreSQL](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order) · [Все тарифы VPS/VDS](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order)
+Тестовый узел помогает оценить маршрут из вашей сети. Задержка до конкретного VPS может отличаться. Серверы на узле делят канал 10 Гбит/с, скорость отдельного VPS не гарантирована. Вы получаете IPv4 и root-доступ по SSH. Обновления, DNS и внешние резервные копии остаются за вами.
 
-## Оплата, очередь и обслуживание
+## Что происходит после оплаты
 
-Для первого заказа не нужно заранее регистрировать аккаунт MOTSELL или пополнять баланс. После оплаты ссылка на кабинет приходит на почту; в кабинете выбираются доступный город и образ Linux.
+При первом заказе заранее регистрироваться и пополнять баланс не нужно. Доступные способы оплаты и итоговую сумму проверьте в Digiseller до списания.
 
-Оплата проходит через Digiseller. В живом списке способов оплаты (`id_d=2988381`, `v=2`) доступны СБП, SberPay, банковские карты (RU и P2P), Binance Pay, USDT, PIX, PhonePe (UPI), Bitcoin, Litecoin, Ethereum, WebMoney и PAYMER. Доступность конкретного способа и итоговая сумма в вашей валюте подтверждаются на странице оплаты до списания.
+После оплаты на почту придёт ссылка на кабинет. Там вы выберете доступный город и образ Linux. Если в нужном городе нет свободных ресурсов, возможна очередь. Срок аренды начинается с выдачи сервера. Если важен конкретный город или срок запуска, до оплаты напишите на support@motsell.com.
 
-Если свободной мощности в выбранной локации временно нет, заказ может ожидать в очереди; оплаченный срок аренды отсчитывается с момента выдачи сервера. Сервер самообслуживаемый: обновления ОС и приложений, DNS и внешние резервные копии остаются на стороне владельца VPS. По вопросам оплаты и подбора конфигурации до заказа можно написать на `support@motsell.com`.
+[Заказать VPS для n8n](https://motsell.com/ru/n8n-vps?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order) · [Выбрать VPS для Docker и PostgreSQL](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=referral&utm_campaign=i18n_wave5_20261218&utm_content=ru_check#order)
