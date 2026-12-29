@@ -21,7 +21,7 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 
 ## Migration and recovery
 
-- [Restore PostgreSQL into a second Docker volume](https://github.com/motsell/compose-migration-lab) · [Move a database from Fly.io](notes/fly-postgres-to-vps.md)
+- [Restore PostgreSQL into a second Docker volume](https://github.com/motsell/compose-migration-lab) · [Move a database from Fly.io](notes/fly-postgres-to-vps.md) · [PostgreSQL & Redis Docker backup on EU VPS (EN/RU)](notes/postgresql-redis-docker-backup-eu-vps.md)
 - [Export SQLite from Railway](https://github.com/motsell/motsell-telegram-bot-vps/blob/main/docs/railway-sqlite-migration.md) · [Перенос SQLite с Railway](https://github.com/motsell/motsell-telegram-bot-vps/blob/main/docs/railway-sqlite-migration.ru.md)
 - [Compare the size of a backup with the restored database](notes/restore-disk-sizing.md) · [Estimate Nextcloud storage](https://motsell.com/en/vps-nextcloud?utm_source=github&utm_medium=profile&utm_campaign=nextcloud_storage_20261125&utm_content=storage_calculator#storage-calculator)
 - [Restore self-hosted Supabase and private files](https://motsell.hashnode.dev/self-hosted-supabase-backup-restore-postgres-storage) · [Test results](https://motsell.com/downloads/motsell-supabase-runtime-check.json)
@@ -41,7 +41,7 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 <details>
 <summary>Regional payment and migration guides</summary>
 
-- [Германия и Финляндия — тарифы и способы оплаты](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=profile&utm_campaign=i18n_20261218&utm_content=profile_ru_vps#order)
+- [Германия и Финляндия — тарифы и способы оплаты](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=profile&utm_campaign=i18n_20261218&utm_content=profile_ru_vps#order) · [PIX, Alipay, Crypto, Cards & SBP payment guide (EN/RU)](notes/vps-payments-pix-alipay-crypto-global.md)
 - [India — PhonePe and UPI](https://motsell.com/en/vps-upi?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=india_upi) · [Choose a European VPS from India](https://motsell.hashnode.dev/european-vps-indian-developers-germany-finland)
 - [Brasil — pagamento via Pix](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=brazil_pix) · [Docker e PostgreSQL](notes/docker-compose-dev-producao-postgres.pt-br.md)
 - [欧洲 VPS 与支付宝付款说明](notes/vps-alipay.zh-cn.md)
