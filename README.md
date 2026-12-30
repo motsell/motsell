@@ -48,6 +48,8 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 - [Türkiye — Railway veya Render’dan VPS’ye geçiş](notes/railway-render-vps-docker-postgres.tr.md)
 - [Hand over a Helsinki VPS to a team in Tbilisi](notes/helsinki-vps-tbilisi-handover.md)
 - [Deutschland & Finnland: KVM NVMe VPS Einkaufsleitfaden (DE)](notes/vps-deutschland-finnland-kvm-nvme-guide-de.md)
+- [France & Europe : guide d'achat VPS KVM NVMe (FR)](notes/vps-europe-finlande-allemagne-kvm-nvme-guide-fr.md)
+- [España y Latinoamérica: guía de compra VPS KVM NVMe en Europa (ES)](notes/vps-europa-finlandia-alemania-kvm-nvme-guide-es.md)
 
 </details>
 
