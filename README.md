@@ -43,10 +43,11 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 
 - [Германия и Финляндия — тарифы и способы оплаты](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=profile&utm_campaign=i18n_20261218&utm_content=profile_ru_vps#order) · [PIX, Alipay, Crypto, Cards & SBP payment guide (EN/RU)](notes/vps-payments-pix-alipay-crypto-global.md)
 - [India — PhonePe and UPI](https://motsell.com/en/vps-upi?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=india_upi) · [Choose a European VPS from India](https://motsell.hashnode.dev/european-vps-indian-developers-germany-finland)
-- [Brasil — pagamento via Pix](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=brazil_pix) · [Docker e PostgreSQL](notes/docker-compose-dev-producao-postgres.pt-br.md)
+- [Brasil — pagamento via Pix](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=profile&utm_campaign=developer_tools_20261119&utm_content=brazil_pix) · [Docker e PostgreSQL](notes/docker-compose-dev-producao-postgres.pt-br.md) · [Guia PIX, Cripto e Cartão na Europa (PT-BR)](notes/vps-europa-pagamento-pix-cripto-guide-pt-br.md)
 - [欧洲 VPS 与支付宝付款说明](notes/vps-alipay.zh-cn.md)
 - [Türkiye — Railway veya Render’dan VPS’ye geçiş](notes/railway-render-vps-docker-postgres.tr.md)
 - [Hand over a Helsinki VPS to a team in Tbilisi](notes/helsinki-vps-tbilisi-handover.md)
+- [Deutschland & Finnland: KVM NVMe VPS Einkaufsleitfaden (DE)](notes/vps-deutschland-finnland-kvm-nvme-guide-de.md)
 
 </details>
 
