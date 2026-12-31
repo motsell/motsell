@@ -25,15 +25,15 @@ For your first VPS order, you do not need to create a MOTSELL account or fund a 
 - IPv6 is provided when allocated by the data center.
 - vCPUs share the physical host's compute, and the redundant 10 Gbit/s uplink is shared without a per-VPS bandwidth guarantee.
 
-### 3. Verified Digiseller payment methods (`id_d=2988381`, `v=2`)
+### 3. Which payment methods will I see?
 
-Digiseller currently lists 16 payment options on the product API alongside the five highlighted regional methods in `catalog.json`:
+Check the available methods and the final amount in your currency on the Digiseller payment screen before confirming. The list can vary by country and account.
 
-- **Cards and Russian domestic rails:** bank cards (`Card`), `Faster Payments System` (SBP / СБП), `SberPay`
-- **Regional wallets:** `Alipay` ([China Alipay notes](vps-alipay.zh-cn.md)), `PIX` ([Brazil Pix page](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide)), `PhonePe (UPI)` ([India UPI page](https://motsell.com/en/vps-upi?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide))
-- **Crypto and digital balances:** `Binance Pay`, `USDT` (`TRC`), `Bitcoin`, `Litecoin`, `Ethereum`, `WebMoney`, `PAYMER`, `Gift Card`, `Digiseller`
+- **Cards and bank payments** — bank cards, SBP (Faster Payments System) and SberPay
+- **Regional payment methods** — `Alipay` ([China Alipay notes](vps-alipay.zh-cn.md)), `PIX` ([Brazil Pix page](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide)), `PhonePe (UPI)` ([India UPI page](https://motsell.com/en/vps-upi?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide))
+- **Crypto and balances** — Binance Pay, USDT, Bitcoin, Litecoin, Ethereum, WebMoney, PAYMER, Gift Card and Digiseller
 
-Important checkout check: Digiseller computes conversion and filters active options for your specific country, IP, and payment account at checkout. The final total in your settlement currency appears on the Digiseller payment screen before confirmation, and no single local payment method or currency is guaranteed in advance.
+On 31 December 2026, Digiseller returned 16 entries for this VPS. Two had the same name, “Card”, with different labels, “P2P” and “RU”. You may see fewer options at checkout.
 
 ### 4. What happens after payment, capacity queue, and renewals
 
@@ -64,15 +64,15 @@ Reference pages: [EN FAQ](https://motsell.com/en/faq?utm_source=github&utm_mediu
 
 На странице [покупки зарубежного VPS в рублях](https://motsell.com/ru/guides/vps-vds-v-evrope?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide) для базового тарифа за $10.90/мес указан примерный ориентир около 1 007 ₽ при оплате по СБП; точный рублёвый итог зависит от выбранного способа и курса в момент платежа.
 
-### 3. Способы оплаты в Digiseller (`id_d=2988381`, `v=2`)
+### 3. Как узнать, чем можно оплатить VPS
 
-Интерфейс товара Digiseller перечисляет 16 вариантов:
+До подтверждения платежа проверьте на странице Digiseller, какие способы доступны и сколько спишут в выбранной валюте. Список зависит от страны и платёжного аккаунта.
 
-- **Рубли и карты:** СБП (`Faster Payments System`), `SberPay`, банковские карты (`Card`)
-- **Локальные кошельки других стран:** `Alipay`, `PIX`, `PhonePe (UPI)`
-- **Криптовалюты и цифровые балансы:** `Binance Pay`, `USDT`, `Bitcoin`, `Litecoin`, `Ethereum`, `WebMoney`, `PAYMER`, подарочные карты (`Gift Card`), баланс `Digiseller`
+- **Карты и банковские платежи** — банковские карты, СБП и SberPay
+- **Региональные способы оплаты** — Alipay, PIX и PhonePe (UPI)
+- **Криптовалюты и цифровые балансы** — Binance Pay, USDT, Bitcoin, Litecoin, Ethereum, WebMoney, PAYMER, подарочная карта и баланс Digiseller
 
-Доступность каждого конкретного способа для вашей страны и счёта, а также итоговая сумма к списанию показываются на платёжной форме Digiseller до подтверждения оплаты; наличие отдельного локального метода или валюты заранее не гарантируется.
+31 декабря 2026 года Digiseller вернул для этого VPS 16 записей. У двух записей одинаковое название «Карта» и разные пометки «P2P» и «RU». На странице оплаты вариантов может быть меньше.
 
 ### 4. Порядок запуска после оплаты, очередь и обслуживание
 

@@ -21,6 +21,7 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 
 ## Migration and recovery
 
+- [Why a Telegram bot can reply twice after a restart](notes/telegram-bot-restart-replay.md) · [Как проверить бота после переноса](notes/telegram-bot-restart-replay.md#почему-бот-ответил-дважды)
 - [Restore PostgreSQL into a second Docker volume](https://github.com/motsell/compose-migration-lab) · [Move a database from Fly.io](notes/fly-postgres-to-vps.md) · [PostgreSQL & Redis Docker backup on EU VPS (EN/RU)](notes/postgresql-redis-docker-backup-eu-vps.md)
 - [Export SQLite from Railway](https://github.com/motsell/motsell-telegram-bot-vps/blob/main/docs/railway-sqlite-migration.md) · [Перенос SQLite с Railway](https://github.com/motsell/motsell-telegram-bot-vps/blob/main/docs/railway-sqlite-migration.ru.md)
 - [Compare the size of a backup with the restored database](notes/restore-disk-sizing.md) · [Estimate Nextcloud storage](https://motsell.com/en/vps-nextcloud?utm_source=github&utm_medium=profile&utm_campaign=nextcloud_storage_20261125&utm_content=storage_calculator#storage-calculator)
