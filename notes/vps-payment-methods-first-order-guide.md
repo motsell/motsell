@@ -1,84 +1,85 @@
-# MOTSELL Payment Methods and First-Order Checkout Guide (USD, RUB, SBP, Cards, Crypto, Alipay, PIX, UPI)
+# How to order and start a MOTSELL VPS
 
-[English](#english) · [Русский](#русский)
+[English](#english) · [По-русски](#русский)
 
-All pricing, payment methods, and ordering rules below reflect the live public catalog ([`catalog.json`](https://motsell.com/catalog.json)), the live Digiseller product endpoint (`id_d=2988381`, `v=2`), and the live MOTSELL FAQ pages.
+## English
 
----
+For a first order, choose the server size and rental term before you pay. Choose the city and Linux image in the MOTSELL portal after payment. You can order without creating an account or adding funds to a balance first.
 
-<a id="english"></a>
+**Already have a MOTSELL server?** Open that server in the portal and select **Renew** to extend its term.
 
-## English: First order without pre-funding, checkout methods, and portal delivery
+### Choose a plan
 
-### 1. No advance MOTSELL account or balance top-up required
+Each link opens the [order form](https://motsell.com/en/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#order) with that plan selected. The table shows the full price in USD for each term, checked on 31 December 2026.
 
-For your first VPS order, you do not need to create a MOTSELL account or fund a balance in advance (`requiresMotsellBalanceBeforeFirstOrder: false` in `catalog.json`). You select the hardware plan and billing term directly on the order page and proceed to Digiseller checkout.
+| Plan | SSD | 1 month | 3 months | 6 months | 12 months |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [2 vCPU, 4 GB RAM](https://motsell.com/en/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide&plan=vps-2c4g#order) | 40 GB | $10.90 | $32.70 | $65.40 | $130.80 |
+| [4 vCPU, 8 GB RAM](https://motsell.com/en/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide&plan=vps-4c8g-80#order) | 80 GB | $16.90 | $50.70 | $101.40 | $202.80 |
+| [8 vCPU, 16 GB RAM](https://motsell.com/en/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide&plan=vps-8c16g-160#order) | 160 GB | $32.90 | $98.70 | $197.40 | $394.80 |
 
-### 2. Live KVM VPS plans and multi-month USD totals
+Each plan includes a Linux VPS with KVM virtualization, local NVMe storage, IPv4 and root access over SSH. The host shares CPU resources and a redundant 10 Gbit/s connection among its VPS instances. There is no guaranteed speed per VPS. IPv6 depends on allocation by the data center.
 
-| Plan | Hardware (KVM, NVMe SSD, IPv4, CPU-only) | 1 month | 3 months | 6 months | 12 months |
-| --- | --- | ---: | ---: | ---: | ---: |
-| VPS 2 CPU / 4 GB RAM | 2 CPU, 4 GB RAM, 40 GB SSD | $10.90 | $32.70 | $65.40 | $130.80 |
-| VPS 4 CPU / 8 GB RAM / 80 GB SSD | 4 CPU, 8 GB RAM, 80 GB SSD | $16.90 | $50.70 | $101.40 | $202.80 |
-| VPS 8 CPU / 16 GB RAM / 160 GB SSD | 8 CPU, 16 GB RAM, 160 GB SSD | $32.90 | $98.70 | $197.40 | $394.80 |
+[Compare locations](https://motsell.com/en/locations?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#order) or check your connection to [Finland](https://motsell.com/en/vps-finland?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#route-check) or [Germany](https://motsell.com/en/vps-germany?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#route-check). If you need a particular OS version or CPU architecture, ask `support@motsell.com` before paying.
 
-- IPv6 is provided when allocated by the data center.
-- vCPUs share the physical host's compute, and the redundant 10 Gbit/s uplink is shared without a per-VPS bandwidth guarantee.
+### Pay through Digiseller
 
-### 3. Which payment methods will I see?
+In Digiseller, enter an email address you can access. MOTSELL will use it for your account. Choose a payment method and check the final amount and currency before confirming. Available methods can vary by country and account.
 
-Check the available methods and the final amount in your currency on the Digiseller payment screen before confirming. The list can vary by country and account.
+- Bank cards, the Faster Payments System (SBP) and SberPay. On 31 December 2026, Digiseller listed two card entries for this VPS, labelled P2P and RU.
+- [Alipay](vps-alipay.zh-cn.md), [PIX](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide) and [PhonePe (UPI)](https://motsell.com/en/vps-upi?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide).
+- Binance Pay, USDT, Bitcoin, Litecoin, Ethereum, WebMoney, PAYMER, gift cards and the Digiseller balance.
 
-- **Cards and bank payments** — bank cards, SBP (Faster Payments System) and SberPay
-- **Regional payment methods** — `Alipay` ([China Alipay notes](vps-alipay.zh-cn.md)), `PIX` ([Brazil Pix page](https://motsell.com/pt-br/vps-pix?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide)), `PhonePe (UPI)` ([India UPI page](https://motsell.com/en/vps-upi?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide))
-- **Crypto and balances** — Binance Pay, USDT, Bitcoin, Litecoin, Ethereum, WebMoney, PAYMER, Gift Card and Digiseller
+**Charged but unsure whether payment went through?** Check the order in your portal or contact `support@motsell.com`. Wait for confirmation of the order status before attempting another payment.
 
-On 31 December 2026, Digiseller returned 16 entries for this VPS. Two had the same name, “Card”, with different labels, “P2P” and “RU”. You may see fewer options at checkout.
+### Start your server
 
-### 4. What happens after payment, capacity queue, and renewals
+1. Open the MOTSELL link in your paid order or confirmation email. If prompted, set a password.
+2. Choose an available location in Helsinki, Nuremberg or Falkenstein. Select a Linux image or application template and start server creation.
+3. If capacity is limited, your order may wait in a queue. Your rental term starts when the server is delivered.
 
-1. After payment clears, an email delivers your link to the MOTSELL portal.
-2. In the portal, you pick an available location (**Helsinki `hel1`** in Finland, or **Nuremberg `nbg1` / Falkenstein `fsn1`** in Germany) and an available Linux image or application template ([Locations overview](https://motsell.com/en/locations?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#order)). Check with `support@motsell.com` before paying if you require a specific Ubuntu/Debian version or CPU architecture.
-3. If capacity in your chosen city is temporarily constrained, your order may wait in a queue; the rental period begins when the server is delivered.
-4. Once running, the portal gives power on/off, reboot, reinstall, rescue, console access, and service-bound renewals, while SSH access uses `root`. OS updates, application patches, DNS, and off-server backups remain the customer's responsibility.
-
-Reference pages: [EN FAQ](https://motsell.com/en/faq?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide) · [All EN VPS plans](https://motsell.com/en/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#order) · [Finland route check](https://motsell.com/en/vps-finland?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#route-check) · [Germany route check](https://motsell.com/en/vps-germany?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide#route-check).
+You manage the software, updates and backups. You can reboot or reinstall the server from the portal. See the [VPS FAQ](https://motsell.com/en/faq?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=en_payments_guide) for other controls.
 
 ---
 
-<a id="русский"></a>
+## Русский
 
-## Русский: оплата первого заказа без регистрации, способы в рублях и выдача
+При первом заказе выберите конфигурацию и срок аренды. Город и образ Linux вы укажете в кабинете после оплаты. Заранее регистрироваться и пополнять баланс MOTSELL не нужно.
 
-### 1. Регистрация и предварительное пополнение не нужны
+**Хотите продлить действующий VPS?** Откройте его в кабинете и нажмите «Продлить».
 
-Для первой покупки VPS в MOTSELL не требуется заранее создавать учётную запись и вносить деньги на внутренний счёт (`requiresMotsellBalanceBeforeFirstOrder: false` в публичном каталоге). Достаточно выбрать конфигурацию и срок аренды на странице заказа и перейти к оплате в Digiseller.
+### Выберите тариф
 
-### 2. Действующие тарифы KVM VPS в долларах США
+Нажмите на тариф в первом столбце, чтобы открыть [форму заказа](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide#order) с выбранной конфигурацией. В таблице указана цена за весь срок в долларах США на 31 декабря 2026 года.
 
-| Тариф | Характеристики (KVM, NVMe SSD, IPv4, без GPU) | 1 мес. | 3 мес. | 6 мес. | 12 мес. |
-| --- | --- | ---: | ---: | ---: | ---: |
-| VPS 2 CPU / 4 GB RAM | 2 CPU, 4 GB RAM, 40 GB SSD | $10.90 | $32.70 | $65.40 | $130.80 |
-| VPS 4 CPU / 8 GB RAM / 80 GB SSD | 4 CPU, 8 GB RAM, 80 GB SSD | $16.90 | $50.70 | $101.40 | $202.80 |
-| VPS 8 CPU / 16 GB RAM / 160 GB SSD | 8 CPU, 16 GB RAM, 160 GB SSD | $32.90 | $98.70 | $197.40 | $394.80 |
+| Тариф | SSD | 1 месяц | 3 месяца | 6 месяцев | 12 месяцев |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [2 vCPU, 4 ГБ RAM](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide&plan=vps-2c4g#order) | 40 ГБ | $10.90 | $32.70 | $65.40 | $130.80 |
+| [4 vCPU, 8 ГБ RAM](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide&plan=vps-4c8g-80#order) | 80 ГБ | $16.90 | $50.70 | $101.40 | $202.80 |
+| [8 vCPU, 16 ГБ RAM](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide&plan=vps-8c16g-160#order) | 160 ГБ | $32.90 | $98.70 | $197.40 | $394.80 |
 
-На странице [покупки зарубежного VPS в рублях](https://motsell.com/ru/guides/vps-vds-v-evrope?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide) для базового тарифа за $10.90/мес указан примерный ориентир около 1 007 ₽ при оплате по СБП; точный рублёвый итог зависит от выбранного способа и курса в момент платежа.
+Все три тарифа включают виртуализацию KVM, локальный диск NVMe, IPv4 и root-доступ по SSH. Виртуальные серверы делят ресурсы процессора и канал 10 Гбит/с с резервированием. Скорость для отдельного VPS не гарантируется. IPv6 доступен, если площадка выделила адрес.
 
-### 3. Как узнать, чем можно оплатить VPS
+До покупки можно проверить соединение с тестовыми узлами в [Финляндии](https://motsell.com/ru/vps-finland?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide#route-check) и [Германии](https://motsell.com/ru/vps-germany?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide#route-check). Если нужна конкретная версия ОС или архитектура процессора, заранее напишите на `support@motsell.com`.
 
-До подтверждения платежа проверьте на странице Digiseller, какие способы доступны и сколько спишут в выбранной валюте. Список зависит от страны и платёжного аккаунта.
+### Как узнать сумму в рублях и оплатить VPS
 
-- **Карты и банковские платежи** — банковские карты, СБП и SberPay
-- **Региональные способы оплаты** — Alipay, PIX и PhonePe (UPI)
-- **Криптовалюты и цифровые балансы** — Binance Pay, USDT, Bitcoin, Litecoin, Ethereum, WebMoney, PAYMER, подарочная карта и баланс Digiseller
+В Digiseller укажите почту, к которой у вас есть доступ. К ней будет привязан кабинет MOTSELL. Выберите способ оплаты и проверьте итоговую сумму и валюту до подтверждения платежа. Для СБП магазин может показать предварительную сумму в рублях. Курс меняется, поэтому ориентируйтесь на итог в Digiseller.
 
-31 декабря 2026 года Digiseller вернул для этого VPS 16 записей. У двух записей одинаковое название «Карта» и разные пометки «P2P» и «RU». На странице оплаты вариантов может быть меньше.
+Доступные способы зависят от страны и учётной записи.
 
-### 4. Порядок запуска после оплаты, очередь и обслуживание
+- Банковские карты, СБП и SberPay. На 31 декабря 2026 года в списке Digiseller для этого VPS были два варианта «Карта» с пометками P2P и RU.
+- Alipay, PIX и PhonePe (UPI).
+- Binance Pay, USDT, Bitcoin, Litecoin, Ethereum, WebMoney, PAYMER, подарочные карты и баланс Digiseller.
 
-1. После подтверждения платежа на электронную почту приходит ссылка в личный кабинет MOTSELL.
-2. В кабинете выбирается доступная площадка (**Хельсинки `hel1`** в Финляндии, **Нюрнберг `nbg1`** или **Фалькенштайн `fsn1`** в Германии) и образ Linux или готовый шаблон приложения. Если требуется конкретная версия Ubuntu/Debian или архитектура CPU, уточните наличие заранее по почте `support@motsell.com`.
-3. При временной нехватке свободных ресурсов на выбранной площадке заказ может встать в очередь. Оплаченный срок аренды отсчитывается только после передачи сервера, а не с момента оплаты.
-4. Вычислительные ресурсы vCPU и резервированная линия 10 Гбит/с делятся между VPS на узле без гарантированной скорости на отдельный сервер; IPv6 выделяется при наличии у площадки. В кабинете доступны включение, перезагрузка, переустановка, режим восстановления, консоль и продление конкретной услуги; обновления ОС, приложений, DNS и внешние резервные копии остаются задачей владельца сервера.
+**Деньги списались, а статус платежа неясен?** Проверьте заказ в кабинете или напишите на `support@motsell.com`. Не оплачивайте заказ повторно, пока не выясните статус.
 
-Полезные ссылки: [FAQ по VPS/VDS](https://motsell.com/ru/faq?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide) · [Все тарифы VPS/VDS](https://motsell.com/ru/vps-vds?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide#order) · [Проверка маршрута в Хельсинки](https://motsell.com/ru/vps-finland?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide#route-check) · [Проверка маршрута в Германии](https://motsell.com/ru/vps-germany?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide#route-check).
+### Как запустить сервер
+
+1. Откройте ссылку MOTSELL в оплаченном заказе или в письме. При первом входе по ссылке активации задайте пароль.
+2. Выберите доступный город. В Финляндии это Хельсинки, в Германии — Нюрнберг и Фалькенштайн. Выберите образ Linux или шаблон приложения и запустите создание VPS.
+3. Если свободных ресурсов нет, заказ может попасть в очередь. Срок аренды начнётся с выдачи сервера.
+
+Вы сами настраиваете программы, устанавливаете обновления и делаете резервные копии. В кабинете можно перезагрузить сервер и переустановить систему.
+
+[Оплата зарубежного VPS из России](https://motsell.com/ru/guides/vps-vds-v-evrope?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide) · [Вопросы о VPS](https://motsell.com/ru/faq?utm_source=github&utm_medium=referral&utm_campaign=buyer_wave15_20261229&utm_content=ru_payments_guide) · [Каталог тарифов в JSON](https://motsell.com/catalog.json)
