@@ -68,6 +68,8 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 - [한국 & 유럽: KVM NVMe VPS 구매 가이드 (KO)](notes/vps-europe-finland-germany-kvm-nvme-guide-ko.md)
 - [Việt Nam & Châu Âu: hướng dẫn chọn VPS KVM NVMe (VI)](notes/vps-europe-finland-germany-kvm-nvme-guide-vi.md)
 - [Indonesia & Eropa: panduan pembelian VPS KVM NVMe (ID)](notes/vps-europe-finland-germany-kvm-nvme-guide-id.md)
+- [ไทย & ยุโรป: คู่มือเลือกซื้อ VPS KVM NVMe (TH)](notes/vps-europe-finland-germany-kvm-nvme-guide-th.md)
+- [台灣 & 歐洲: KVM NVMe VPS 選購指南 (ZH-TW)](notes/vps-europe-finland-germany-kvm-nvme-guide-zh-tw.md)
 
 </details>
 
