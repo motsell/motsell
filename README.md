@@ -79,6 +79,8 @@ Each city page links to a Hetzner test host. The route to your VPS may differ. Y
 - [Slovensko & Európa: sprievodca výberom VPS KVM NVMe (SK)](notes/vps-europe-finland-germany-kvm-nvme-guide-sk.md)
 - [Hrvatska & Europa: vodič za kupnju VPS KVM NVMe (HR)](notes/vps-europe-finland-germany-kvm-nvme-guide-hr.md)
 - [Lietuva ir Europa: KVM NVMe VPS pirkimo gidas (LT)](notes/vps-europe-finland-germany-kvm-nvme-guide-lt.md)
+- [Slovenija & Evropa: vodnik za nakup VPS KVM NVMe (SL)](notes/vps-europe-finland-germany-kvm-nvme-guide-sl.md)
+- [Eesti & Euroopa: KVM NVMe VPS-i ostujuhend (ET)](notes/vps-europe-finland-germany-kvm-nvme-guide-et.md)
 
 </details>
 
